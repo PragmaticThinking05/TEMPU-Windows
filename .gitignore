@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+dist/
+*.user
+TestResults/
+TEMPU-win-x64.zip
+__pycache__/
+src/SoundFonts/*.sf2

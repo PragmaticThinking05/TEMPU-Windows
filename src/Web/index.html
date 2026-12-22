@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; media-src blob:"
+    />
+    <link rel="stylesheet" href="voice.css" />
+    <link rel="stylesheet" href="perform.css" />
+    <link rel="stylesheet" href="link.css" />
+    <title>TEMPU</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="crate.css" />
+    <link rel="stylesheet" href="finish.css" />
+    <link rel="stylesheet" href="activity.css" />
+    <link rel="stylesheet" href="customer.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span id="mark"></span>TEMPU</div>
+      <i></i>
+      <button id="project" title="Project actions"></button>
+      <div class="transport">
+        <button id="rewind" title="Return to start"></button
+        ><button id="recordVoice" aria-label="Record audio" title="Record audio · Ctrl+R"></button><button id="play" title="Play or pause · Space"></button
+        ><button id="cycle" title="Loop selected region or whole song"></button>
+        <div class="readout">
+          <b id="time">00:00.00</b><i></i
+          ><label
+            ><input
+              aria-label="Tempo"
+              type="number"
+              id="bpm"
+              min="40"
+              max="240"
+            />
+            BPM</label
+          ><i></i>4/4
+        </div>
+      </div>
+      <div class="right">
+        <button id="undo" title="Undo · Ctrl+Z"></button
+        ><button id="redo" title="Redo · Ctrl+Shift+Z"></button><i></i
+        ><button id="save" title="Save project as · Ctrl+S"></button
+        ><button id="export" class="light">Export</button
+        ><button
+          id="settings"
+          aria-label="Settings"
+          title="Settings · Ctrl+,"
+        ></button
+        ><button id="dock" title="Toggle chat · Ctrl+J"></button>
+      </div>
+    </header>
+    <main>
+      <section id="workspace">
+        <div class="bar">
+          <div class="switch">
+            <button id="arrange">Arrange</button><button id="mix">Mixer</button>
+          </div>
+          <div class="right">
+            <button id="perform" title="Hum a melody, play MIDI or map pads">Perform</button><button id="crate">Crate</button><button id="loops">Loops</button
+            ><button id="import">Import</button><button id="add">Layer</button>
+          </div>
+        </div>
+        <section id="cratePane" hidden>
+          <div class="crateRow">
+            <strong>Crate</strong><span id="recordCount"></span
+            ><span id="crateState" role="status"></span
+            ><button id="stopBatch" hidden>Stop</button>
+            <input
+              placeholder="Search"
+              type="search"
+              id="findRecord"
+              aria-label="Search Crate"
+            />
+            <select id="crateFilter" aria-label="Filter recordings">
+              <option>All</option>
+              <option>Saved</option>
+              <option value="lyria">Lyria 4</option>
+              <option value="local">Local synth</option>
+              <option value="import">Imports</option>
+              <option value="bounce">Layers</option>
+              <option value="stem">Stems</option>
+              <option>Hidden</option>
+            </select>
+            <button id="bringRecord" title="Import recordings into Crate">
+              Import</button
+            ><button id="crateSettings" title="Lyria connection and limits">
+              Settings</button
+            ><button id="newRecord">+ Create</button>
+          </div>
+          <div id="bins">
+            <div id="recordList"></div>
+            <div id="deck"></div>
+          </div>
+        </section>
+        <div id="toolbar">
+          <div id="toolset"></div>
+          <button id="ops">Edit ▾</button><span id="contextHint"></span
+          ><label
+            >Snap
+            <select id="snap">
+              <option value="0">Off</option>
+              <option value="4">Bar</option>
+              <option value="1">Beat</option>
+              <option value=".5">1/8</option>
+              <option value=".3333333333333333">1/8 T</option>
+              <option selected value=".25">1/16</option>
+              <option value=".125">1/32</option>
+            </select></label
+          >
+        </div>
+        <section id="board"></section>
+        <section id="detail"></section>
+        <footer>
+          <span id="hoverInfo"></span><span id="summary"></span><span id="outputFormat" role="status"></span>
+          <div class="right">
+            <button id="length"></button><i></i
+            ><button id="zoomout" title="Zoom out">−</button
+            ><input id="zoom" type="range" aria-label="Timeline zoom" min="0" max="5" step="0.01" title="Pinch or Option-scroll to zoom. Swipe sideways to pan."/><button id="fitSong" title="Fit full song" aria-label="Fit full song">Fit</button
+            ><button id="zoomin" title="Zoom in">+</button>
+          </div>
+        </footer>
+      </section>
+      <div id="divider"></div>
+      <aside>
+        <div class="bar">
+          <strong>Studio chat</strong>
+          <div class="right">
+            <button id="studioLink" title="Studio Link and memory">Link</button><button id="refs" title="Reference recordings and studies">
+              References</button
+            ><button id="activity" title="Sessions &amp; Usage · Ctrl+U" aria-label="Sessions and usage"></button><button id="clear" title="New conversation"></button>
+          </div>
+        </div>
+        <div hidden id="linkStrip"><span id="linkStatus"></span><button id="linkExcerpt" title="Share up to 8 seconds of the current mix locally">Share mix</button></div>
+        <div id="conversation"></div>
+        <div id="studyLink"></div>
+        <div id="proposal"></div>
+        <div id="entry">
+          <div class="pickRow" hidden id="pickRow">
+            <div id="picks"></div>
+            <button id="clearFocus">Clear</button>
+          </div>
+          <div hidden id="speechBar"><meter id="speechLevel"></meter><span id="speechState" role="status"></span><button id="cancelSpeech">Cancel</button></div>
+          <div id="pinCue" hidden></div>
+          <button hidden id="speechRaw">Original words</button><button hidden id="speechRestore">Undo dictation</button>
+          <textarea
+            id="prompt"
+            rows="3"
+            aria-label="Message the agent"
+            placeholder="Describe what you want to hear…"
+          ></textarea>
+          <div class="row">
+            <button id="provider" aria-haspopup="menu"></button
+            ><button id="listen" title="Listen to the mix and review it">Listen</button><button id="dictate" aria-label="Dictate prompt" title="Dictate · Ctrl+Shift+D · Click the timeline while speaking to pin a moment"></button><button id="send" title="Send · Return"></button>
+          </div>
+        </div>
+        <div id="privacy">Score & chat sent · Cloud audio by approval</div>
+      </aside>
+    </main>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="row">
+        <h3 id="heading"></h3>
+        <button id="close" aria-label="Close dialog" title="Close"></button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="song.js"></script>
+    <script src="audio.js"></script>
+    <script src="midi.js"></script>
+    <script src="chops.js"></script>
+    <script src="timeline.js"></script>
+    <script src="ui.js"></script>
+    <script src="analysis.js"></script>
+    <script src="regions.js"></script>
+    <script src="selection.js"></script>
+    <script src="tools.js"></script>
+    <script src="designer.js"></script>
+    <script src="export.js"></script>
+    <script src="research.js"></script>
+    <script src="engines.js"></script>
+    <script src="crate.js"></script>
+    <script src="generation.js"></script>
+    <script src="taste.js"></script>
+    <script src="develop.js"></script>
+    <script src="producer.js"></script>
+    <script src="experience.js"></script>
+    <script src="listen.js"></script>
+    <script src="dictation.js"></script>
+    <script src="voice.js"></script>
+    <script src="activity.js"></script>
+    <script src="perform.js"></script>
+    <script src="link.js"></script>
+    <script src="customer.js"></script>
+    <script src="import-midi.js"></script><script src="production.js"></script><script src="windows.js"></script><script src="actions.js"></script>
+  </body>
+</html>
